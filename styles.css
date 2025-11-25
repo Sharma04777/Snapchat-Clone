@@ -1,0 +1,156 @@
+/* Mixins */
+@mixin update-mask(){
+  .update-mask{
+    animation-name: update--mask;
+    animation-fill-mode: forwards;
+    animation-duration: 1s;
+  }
+  @keyframes update--mask{
+    0%    {filter: brightness(5) grayscale(1)}
+    50%   {filter: brightness(2) grayscale(0.75)}
+    100%  {filter: brightness(1) grayscale(0)}
+  }
+}
+@include update-mask;
+
+*:root{
+  --bg:#0f1113;
+  --panel:#161718;
+  --accent:#ffdc00;
+  --muted:#9aa0a6;
+  --glass: rgba(255,255,255,0.04);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-bottom:1px solid rgba(255,255,255,0.03)}
+.topbar h1{font-size:16px;margin:0}
+.top-actions button{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:6px;border-radius:6px;margin-left:8px}
+.app{display:flex;height:calc(100% - 86px)}
+#camera-area{flex:1;display:flex;flex-direction:column;gap:12px;padding:12px;align-items:center;justify-content:center}
+#live-view-wrapper{position:relative;width:100%;max-width:480px;height:640px;background:#000;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.05)}
+#live-view{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+#live-view-mask{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#static-view{display:none}
+#shutter{position:absolute;left:0;top:0;right:0;bottom:0;background:#fff;opacity:0;pointer-events:none}
+.controls{display:flex;align-items:center;gap:12px;justify-content:center;width:100%;max-width:680px}
+.filters{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.capture-actions{display:flex;gap:8px}
+button{cursor:pointer}
+.primary{background:var(--accent);border:none;padding:10px 14px;border-radius:10px;color:#000;font-weight:600}
+.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:8px;color:var(--muted)}
+.mask-controls{display:flex;gap:8px;align-items:center;color:var(--muted)}
+.drawer{width:320px;padding:12px;border-left:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg,transparent,rgba(255,255,255,0.01))}
+.thumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.thumb{background:var(--panel);border-radius:8px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,0.03)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .meta{position:absolute;right:6px;bottom:6px;display:flex;gap:6px}
+.thumb .meta button{background:rgba(0,0,0,0.4);border:0;color:#fff;padding:6px;border-radius:6px}
+.gallery-actions{display:flex;gap:8px;margin-top:12px}
+.info{padding:8px 12px;color:var(--muted);font-size:12px;text-align:center}
+
+@media (max-width:900px){
+  .app{flex-direction:column}
+  .drawer{width:100%;order:2}
+  #camera-area{order:1}
+}
+
+/* shutter animation */
+@keyframes shutter{
+  0%{opacity:0}
+  10%{opacity:0.9}
+  50%{opacity:0.2}
+  100%{opacity:0}
+}
+
+.shuttered{animation:shutter 420ms ease-in}
+#static-view{
+  /* Keep the capture canvas hidden by default so it doesn't cover the live video.
+     The canvas is used as an off-screen buffer for captures; it will only be
+     shown if explicitly needed by the app. */
+  display: none !important;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+.apple-fallback{
+    top: 0;
+    z-index: 20;
+    color: #aaa;
+    font-size: 10px;
+    text-align: center;
+    text-transform: uppercase;
+    border-radius: 10px; 
+    transition: all 0.8s;
+    width: 30%;
+    margin: 0 24%;
+    padding: 6px 0px;
+    background: rgba(0, 0, 0, 0.51);
+    border-left: 1px solid rgba(204, 204, 204, 0.58);
+    border-right: 1px solid rgba(204, 204, 204, 0.58);
+    border-bottom: 1px solid rgba(204, 204, 204, 0.58);
+    position: absolute;
+    &:hover{ 
+      color:#fff;
+      border-color:#fff;
+      cursor: pointer;
+      filter: brightness(2) blur(0.25px);
+  }
+}
+#apple-fallback{display:none}
+
+/* Login screen styles */
+.login-screen{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0.6),rgba(0,0,0,0.6));z-index:1000;padding:24px
+}
+.login-card{background:var(--panel);padding:20px;border-radius:12px;max-width:360px;width:100%;box-shadow:0 8px 30px rgba(0,0,0,0.6);text-align:center}
+.login-card h2{margin:0 0 12px;font-size:20px}
+.login-card input[type="text"],.login-card input[type="password"]{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.02);color:#fff;margin:8px 0}
+.login-remember{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+.login-actions{margin-top:12px}
+.login-note{font-size:12px;color:var(--muted);margin-top:10px}
+
+@media (max-width:420px){
+  .login-card{padding:16px}
+}
+
+/* small link to toggle auth forms */
+.auth-switch{margin-top:8px;color:var(--muted);font-size:13px}
+.auth-switch a{color:var(--accent);text-decoration:none}
+.register-card input{margin-top:6px}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeOutDown {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(8px); }
+}
+@keyframes popIn {
+  0% { transform: scale(.6); opacity: 0; }
+  60% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes maskPulse {
+  0% { transform: scale(0.98); filter: brightness(1.2) saturate(1.1); opacity: 0.0 }
+  40% { transform: scale(1.02); filter: brightness(1) saturate(1); opacity: 0.9 }
+  100% { transform: scale(1); filter: none; opacity: 1 }
+}
+
+.fade-in { animation: fadeInUp 320ms cubic-bezier(.2,.9,.3,1) both }
+.fade-out { animation: fadeOutDown 260ms cubic-bezier(.2,.9,.3,1) both }
+.pop { animation: popIn 420ms cubic-bezier(.2,.9,.3,1) both }
+.mask-animate { animation: maskPulse 700ms ease both }
+
+/* subtle button micro-interactions */
+button{transition:transform .12s ease, box-shadow .12s ease}
+button:hover{transform:translateY(-2px)}
+button:active{transform:translateY(0)}
+
+/* drawer slide */
+.drawer{transform:translateX(6px);opacity:0.98;transition:transform .28s ease, opacity .28s ease}
+.drawer.open{transform:translateX(0);opacity:1}

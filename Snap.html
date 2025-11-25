@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snapcharrt Clone</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- Login overlay: shown before the app if user is not authenticated -->
+    <div id="login-screen" class="login-screen">
+      <div class="login-card">
+        <h2>Sign in</h2>
+        <input id="login-username" type="text" placeholder="Username" autocomplete="username" />
+        <input id="login-password" type="password" placeholder="Password" autocomplete="current-password" />
+        <label class="login-remember"><input id="login-remember" type="checkbox" /> Remember me</label>
+        <div class="login-actions">
+          <button id="login-submit" class="primary">Login</button>
+        </div>
+        <p class="login-note">Demo login: register an account to require a password.</p>
+        <p class="auth-switch">Don't have an account? <a id="show-register" href="#">Create one</a></p>
+      </div>
+      <!-- Registration card (hidden by default) -->
+      <div class="login-card register-card" style="display:none;">
+        <h2>Create account</h2>
+        <input id="reg-username" type="text" placeholder="Choose a username" autocomplete="username" />
+        <input id="reg-password" type="password" placeholder="Choose a password" autocomplete="new-password" />
+        <input id="reg-password-confirm" type="password" placeholder="Confirm password" autocomplete="new-password" />
+        <div class="login-actions">
+          <button id="reg-submit" class="primary">Register</button>
+          <button id="reg-cancel" class="secondary">Back to login</button>
+        </div>
+        <p class="login-note">Passwords are hashed client-side (SHA-256) and stored locally for demo purposes.</p>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <h1>Snapchat Clone</h1>
+      <div class="top-actions">
+        <button id="switch-camera" title="Switch camera">⟲</button>
+        <button id="open-gallery" title="Open gallery">🖼️</button>
+        <button id="logout" title="Logout" style="display:none;margin-left:8px;">Logout</button>
+      </div>
+    </header>
+
+    <main id="app-main" class="app" style="display:none;">
+      <section id="camera-area">
+        <div id="live-view-wrapper">
+          <video id="live-view" autoplay playsinline muted></video>
+          <img id="live-view-mask" alt="mask overlay" />
+          <canvas id="static-view" aria-hidden="true"></canvas>
+          <div id="shutter" aria-hidden="true"></div>
+        </div>
+
+        <div class="controls">
+          <div class="filters">
+            <label>Filter:</label>
+            <select id="filter-select">
+              <option value="none">None</option>
+              <option value="grayscale(1)">B/W</option>
+              <option value="sepia(1)">Sepia</option>
+              <option value="contrast(1.4)">High Contrast</option>
+              <option value="blur(2px)">Blur</option>
+              <option value="saturate(1.6)">Saturated</option>
+            </select>
+          </div>
+
+          <div class="capture-actions">
+            <input id="file-fallback" type="file" accept="image/*" capture="environment" hidden />
+            <button id="choose-file" class="secondary">Choose File</button>
+            <button id="capture" class="primary">Capture</button>
+          </div>
+        </div>
+
+        <div class="mask-controls">
+          <label for="mask-input">Add Mask:</label>
+          <input id="mask-input" type="file" accept="image/*" />
+          <button id="clear-mask" class="secondary">Clear Mask</button>
+        </div>
+      </section>
+
+      <aside id="gallery" class="drawer">
+        <h2>Gallery</h2>
+        <div id="thumbs" class="thumbs"></div>
+        <div class="gallery-actions">
+          <button id="download-all" class="secondary">Download All (zip)</button>
+          <button id="clear-gallery" class="secondary">Clear</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="info">Tip: Serve over HTTPS or localhost for camera access.</footer>
+  </body>
+</html>
